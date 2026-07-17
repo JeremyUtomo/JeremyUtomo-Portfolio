@@ -13,7 +13,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   private observer!: IntersectionObserver;
 
   ngOnInit(): void {
-    const sections = ['about', 'stack', 'projects', 'contact'];
+    const sections = ['about', 'stack', 'projects', 'education', 'contact'];
     this.observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {

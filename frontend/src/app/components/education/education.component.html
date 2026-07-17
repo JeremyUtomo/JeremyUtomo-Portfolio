@@ -1,0 +1,40 @@
+<section class="bg-surface-container-lowest py-20 md:py-32" id="education">
+  <div
+    class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid md:grid-cols-12 gap-gutter"
+  >
+    <div class="md:col-span-4">
+      <h2 class="font-headline-md text-headline-md text-primary mb-6">
+        Education
+      </h2>
+    </div>
+
+    <div class="md:col-span-8 flex flex-col gap-6">
+      @for (item of education; track item.degree) {
+        <div
+          class="bg-surface rounded-xl p-8 shadow-[0_4px_20px_rgba(26,54,93,0.05)] border border-transparent hover:border-secondary transition-all"
+        >
+          <div
+            class="flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 mb-2"
+          >
+            <h3 class="font-headline-md text-headline-md text-primary">
+              {{ item.degree }}
+            </h3>
+            <span class="font-label-sm text-label-sm text-secondary whitespace-nowrap">
+              {{ item.period }}
+            </span>
+          </div>
+
+          <p class="font-label-sm text-label-sm text-secondary mb-4">
+            {{ item.institution }}
+          </p>
+
+          @if (item.description) {
+            <p class="font-body-md text-body-md text-on-surface-variant">
+              {{ item.description }}
+            </p>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

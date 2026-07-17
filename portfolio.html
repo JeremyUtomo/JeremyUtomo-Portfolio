@@ -44,7 +44,7 @@
     @media print {
       @page { size: A4; margin: 0; }
 
-      html { font-size: 8pt; }
+      html { font-size: 7.4pt; }
 
       body {
         background: #fff;
@@ -53,13 +53,31 @@
         color-adjust: exact;
       }
 
-      .page { padding: 12mm 14mm; max-width: 100%; }
+      .page { padding: 7mm 13mm; max-width: 100%; }
 
       .no-break { page-break-inside: avoid; break-inside: avoid; }
 
       .page-break { page-break-before: always; break-before: page; }
 
       .print-hide { display: none !important; }
+
+      /* Tighten vertical rhythm so everything fits on one page */
+      .hero { padding-bottom: 10px; margin-bottom: 10px; gap: 20px; }
+      .hero-avatar, .hero-monogram { width: 78px; height: 78px; }
+      .hero-summary { line-height: 1.4; }
+      .contact-bar { margin-bottom: 8px; padding-bottom: 7px; }
+      .section { margin-bottom: 8px; }
+      .section-heading { margin-bottom: 6px; }
+      .about p { margin-bottom: 3px; line-height: 1.4; }
+      .skills-grid { gap: 8px; }
+      .skill-card { padding: 8px 12px; }
+      .skill-row { margin-bottom: 5px; }
+      .projects-grid { gap: 6px; }
+      .project-card { padding: 8px 12px; gap: 3px; }
+      .project-card p { line-height: 1.4; }
+      .edu-item { margin-bottom: 5px; padding: 7px 13px; }
+      .edu-item p { line-height: 1.4; }
+      footer { padding-top: 8px !important; margin-top: 4px !important; }
 
       /* Force background colours/gradients to print */
       .bar-fill,
@@ -299,6 +317,26 @@
     .project-card .role { font-size: 0.67rem; color: var(--secondary); font-weight: 500; }
     .project-card p { font-size: 0.73rem; color: var(--text-muted); line-height: 1.45; flex: 1; }
     .project-card .tags { margin-top: 4px; }
+
+    /* ── Education ──────────────────────────────────── */
+    .edu-item {
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      border-left: 3px solid var(--secondary);
+      padding: 10px 14px;
+      margin-bottom: 8px;
+    }
+    .edu-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .edu-item h3 { font-size: 0.82rem; }
+    .edu-item .edu-period { font-size: 0.67rem; color: var(--text-light); font-weight: 600; white-space: nowrap; }
+    .edu-item .edu-inst { font-size: 0.7rem; color: var(--secondary); font-weight: 500; margin: 1px 0 4px; }
+    .edu-item p { font-size: 0.73rem; color: var(--text-muted); line-height: 1.45; }
   </style>
 </head>
 
@@ -310,12 +348,13 @@
     <!-- ── HERO ─────────────────────────────────────────────── -->
     <section class="hero no-break">
       <div>
-        <p class="hero-title">Junior Cloud &amp; Software Engineer</p>
+        <p class="hero-title">Junior Software Engineer</p>
         <h1 class="hero-name">Jeremy Utomo</h1>
-        <p class="hero-tagline">Engineering smart applications and scalable cloud infrastructure.</p>
+        <p class="hero-tagline">Engineering reliable software across the full stack.</p>
         <p class="hero-summary">
-          From programming autonomous robots to designing CI/CD pipelines. A curious and
-          team-oriented problem solver, eager to build and automate in the cloud.
+          From programming autonomous robots to building full-stack apps and automating
+          CI/CD pipelines. A curious and team-oriented problem solver, eager to build and
+          ship quality software.
         </p>
       </div>
       <img
@@ -360,17 +399,18 @@
       <div class="section-heading"><h2>About</h2></div>
       <p>
         I am a Software Engineering graduate with a strong foundation in full-stack
-        development and an eagerness to dive deep into cloud technologies. My engineering journey is
+        development across web, mobile, and systems programming. My engineering journey is
         driven by fundamental curiosity: whether I am building a web platform for trauma therapy or
         programming an autonomous humanoid robot using C# and Python, I love breaking down complex
         problems and building reliable solutions.
       </p>
       <p>
-        Recently, my focus has shifted heavily toward cloud architecture and deployment automation.
-        Having hands-on experience with AWS integrations, Kubernetes, and setting up CI/CD pipelines,
-        I am passionate about infrastructure and continuous learning. I thrive in collaborative, Agile
-        teams where knowledge sharing is key — an assertive communicator who is not afraid to make
-        mistakes, as long as they lead to better, automated, and scalable results.
+        I enjoy working across the entire software lifecycle, from designing clean backends and
+        intuitive frontends to automating builds and deployments with CI/CD. Comfortable with a
+        range of languages and tools, I am passionate about writing maintainable code and continuous
+        learning. I thrive in collaborative, Agile teams where knowledge sharing is key — an
+        assertive communicator who is not afraid to make mistakes, as long as they lead to better,
+        more robust results.
       </p>
     </section>
 
@@ -436,47 +476,48 @@
     <section class="section">
       <div class="section-heading"><h2>Projects &amp; Experience</h2></div>
 
-      <!-- Featured -->
-      <div class="project-featured no-break">
-        <p class="feat-label">★ Featured</p>
-        <h3>Cloud Integration &amp; Multi-Repo CI/CD Architecture</h3>
-        <p class="role">Cloud &amp; DevOps Engineer</p>
-        <p>
-          Integrated AWS S3 buckets into an existing full-stack application for scalable storage.
-          Conducted hands-on research on Kubernetes (K8s) container orchestration and successfully
-          implemented CI/CD pipelines to integrate external repositories within a complex multi-repo
-          architecture.
-        </p>
-        <div class="tags">
-          <span class="tag">AWS S3</span>
-          <span class="tag">Kubernetes</span>
-          <span class="tag">Spring Boot</span>
-          <span class="tag">Angular</span>
-          <span class="tag">CI/CD</span>
-        </div>
-      </div>
-
       <!-- Regular grid -->
       <div class="projects-grid">
 
         <div class="project-card no-break">
+          <h3>Cloud Integration &amp; Multi-Repo CI/CD Architecture</h3>
+          <p class="role">Cloud &amp; DevOps Engineer</p>
+          <p>
+            Integrated AWS S3 buckets into an existing full-stack application for scalable storage.
+            Conducted hands-on research on Kubernetes (K8s) container orchestration and successfully
+            implemented CI/CD pipelines to integrate external repositories within a complex multi-repo
+            architecture.
+          </p>
+          <div class="tags">
+            <span class="tag">AWS S3</span>
+            <span class="tag">Kubernetes</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">Angular</span>
+            <span class="tag">CI/CD</span>
+          </div>
+        </div>
+
+        <div class="project-card no-break">
           <h3>Graduation Internship: Humanoid Robot Control App</h3>
-          <p class="role">Mobile &amp; Systems Developer · Unitree G1</p>
+          <p class="role">Mobile &amp; Systems Developer · Hollander Techniek</p>
           <p>
             Developed a mobile application to control and interface with the Unitree G1 humanoid
             robot. Handled complex system communications and real-time data processing using
-            .NET Blazor and Python within a ROS2 environment.
+            .NET Blazor and Python within a ROS2 environment, backed by a DevOps CI/CD pipeline
+            for automated builds and reliable delivery.
           </p>
           <div class="tags">
             <span class="tag">.NET Blazor</span>
             <span class="tag">Python</span>
             <span class="tag">ROS2</span>
+            <span class="tag">DevOps</span>
+            <span class="tag">CI/CD</span>
           </div>
         </div>
 
         <div class="project-card no-break">
           <h3>Internship: MedTech App with CI/CD &amp; Automated Testing</h3>
-          <p class="role">Frontend &amp; DevOps Developer</p>
+          <p class="role">Frontend &amp; DevOps Developer · Sensible Health</p>
           <p>
             Frontend development for connecting to a Continuous Glucose Monitor via Bluetooth (BLE).
             Built a custom native Flutter plugin and set up a robust CI/CD pipeline for automated
@@ -522,11 +563,38 @@
 
       </div>
     </section>
+    <!-- ── EDUCATION ────────────────────────────────── -->
+    <section class="section no-break">
+      <div class="section-heading"><h2>Education</h2></div>
 
+      <div class="edu-item">
+        <div class="edu-head">
+          <h3>HBO Bachelor of Software Engineering</h3>
+          <span class="edu-period">2022 &ndash; 2026</span>
+        </div>
+        <p class="edu-inst">Hogeschool Leiden</p>
+        <p>
+          Four-year applied sciences bachelor covering full-stack development, software
+          architecture, testing, and Agile team-based engineering.
+        </p>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-head">
+          <h3>Minor in Robotics</h3>
+          <span class="edu-period">2025</span>
+        </div>
+        <p class="edu-inst">Windesheim</p>
+        <p>
+          Specialization semester focused on autonomous robotics, ROS2, and real-time control
+          of humanoid robots.
+        </p>
+      </div>
+    </section>
     <!-- ── FOOTER ─────────────────────────────────────────────── -->
     <footer style="border-top: 1px solid var(--border); padding-top: 16px; margin-top: 8px; display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; color:var(--text-light);">
       <span>© 2026 Jeremy Utomo &mdash; Engineered for Reliability.</span>
-      <span>Junior Cloud &amp; Software Engineer</span>
+      <span>Junior Software Engineer</span>
     </footer>
 
   </div><!-- /.page -->

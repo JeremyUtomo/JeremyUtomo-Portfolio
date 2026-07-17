@@ -22,6 +22,11 @@
       >Projects</a
     >
     <a
+      [class]="isActive('education') ? 'text-primary border-b-2 border-primary pb-1 font-label-sm text-label-sm' : 'text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm'"
+      href="#education"
+      >Education</a
+    >
+    <a
       [class]="isActive('contact') ? 'text-primary border-b-2 border-primary pb-1 font-label-sm text-label-sm' : 'text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm'"
       href="#contact"
       >Contact</a
@@ -57,6 +62,12 @@
       href="#projects"
       (click)="toggleMobileMenu()"
       >Projects</a
+    >
+    <a
+      [class]="isActive('education') ? 'text-primary font-label-sm text-label-sm' : 'text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm'"
+      href="#education"
+      (click)="toggleMobileMenu()"
+      >Education</a
     >
     <a
       class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm"
