@@ -11,7 +11,7 @@
       {{ profile.name }}
     </a>
 
-    <nav class="hidden md:flex items-center gap-8" aria-label="Primary">
+    <nav class="hidden md:flex items-center gap-6 lg:gap-8" aria-label="Primary">
       @for (item of navItems; track item.id) {
         <a
           [href]="'#' + item.id"

@@ -23,6 +23,30 @@ export interface ProjectCaseStudy {
   tags: string[];
 }
 
+export interface PersonalProjectHighlight {
+  label: string;
+  detail: string;
+}
+
+export interface PersonalProject {
+  index: string;
+  name: string;
+  tagline: string;
+  category: string;
+  period: string;
+  status: string;
+  audience: string;
+  role: string;
+  collaboration?: string;
+  summary: string;
+  highlights: PersonalProjectHighlight[];
+  liveUrl?: string;
+  liveLabel?: string;
+  repoUrl?: string;
+  repoPrivate?: boolean;
+  tags: string[];
+}
+
 export interface SkillGroup {
   category: string;
   items: string[];
@@ -145,6 +169,54 @@ export const PROJECTS: ProjectCaseStudy[] = [
     outcome:
       'Demonstrated autonomous bottle pick-and-place execution on physical Unitree G1 hardware, laying the technical foundation for my subsequent graduation internship at Hollander Techniek.',
     tags: ['Python', 'ROS2', 'Autonomous Systems', 'Unitree G1'],
+  },
+];
+
+export const PERSONAL_PROJECTS: PersonalProject[] = [
+  {
+    index: '01',
+    name: 'Gaggle',
+    tagline: 'Collaborative group-trip planner for friends',
+    category: 'Web App · PWA',
+    period: '2026 — Present',
+    status: 'Live · Active Users',
+    audience: 'Actively used in production by real friend groups planning multi-city trips.',
+    role: 'Co-creator & Full-Stack Engineer',
+    collaboration: 'Co-built with a TU Delft industrial design graduate',
+    summary:
+      'A live, installable Progressive Web App designed for friend groups coordinating multi-city travel together. Rather than juggling spreadsheets and chat threads, everyone completes a short personality quiz, swipes through travel styles and sights, and converges on a shared route, booking checklist, and top recommendations—built and maintained for real users beyond my own trips.',
+    highlights: [
+      {
+        label: 'Live Client-Side Route Engine',
+        detail:
+          'Computes multi-city routes, stays, and top-5 city recommendations live on every device from group quizzes, swipe-deck category picks, sight votes, and organiser overrides—no stale saved itineraries.',
+      },
+      {
+        label: 'Dynamic Destinations & Bookings',
+        detail:
+          'Pairs hand-curated regions with an in-browser Wikivoyage, Wikidata, and Wikimedia Commons builder cached in Firestore, alongside shared stay/train/flight checklists, chunked PDF ticket previews, and private shopping lists.',
+      },
+      {
+        label: 'Cloud, Security & Delivery',
+        detail:
+          'Deployed on Firebase Hosting with EU-region Cloud Firestore (europe-west4) and emulator-tested security rules, an authenticated Cloudflare Worker flight-lookup proxy, four switchable visual themes, and GitHub Actions PR previews.',
+      },
+    ],
+    liveUrl: 'https://gaggle.jeremyutomo.com',
+    liveLabel: 'gaggle.jeremyutomo.com',
+    repoPrivate: true,
+    tags: [
+      'React 19',
+      'TypeScript',
+      'Vite',
+      'PWA',
+      'Firebase Auth',
+      'Cloud Firestore',
+      'Cloudflare Workers',
+      'MapLibre GL',
+      'Vitest',
+      'GitHub Actions',
+    ],
   },
 ];
 
