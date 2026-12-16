@@ -72,13 +72,14 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: 'Feb 2026 — Jun 2026',
     location: 'Netherlands',
     summary:
-      'Built a mobile control interface for the Unitree G1 humanoid robot, bridging real-time robotics communication with an automated build and delivery pipeline.',
+      'Built a mobile control interface for the Unitree G1 humanoid robot and experimented with Reinforcement Learning locomotion policies in Isaac Lab.',
     highlights: [
       'Developed a cross-platform interface in .NET Blazor to send commands and display live telemetry from the Unitree G1.',
       'Connected the application layer to Python nodes running on ROS2 for real-time robot control and state feedback.',
+      'Experimented with Reinforcement Learning in Isaac Lab to train walking policies for normal and challenging terrain (stairs, inclines, rough surfaces), validating sim2sim transfer and building a sim2real workflow.',
       'Configured a CI/CD pipeline to automate builds and keep deployments consistent across iterations.',
     ],
-    tags: ['.NET Blazor', 'C#', 'Python', 'ROS2', 'CI/CD'],
+    tags: ['.NET Blazor', 'C#', 'Python', 'ROS2', 'Isaac Lab', 'Reinforcement Learning', 'CI/CD'],
   },
   {
     company: 'Sensible Health',
@@ -162,7 +163,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     category: 'Mobile & Robotics',
-    items: ['Flutter', 'Bluetooth Low Energy (BLE)', 'ROS2', 'Unitree G1 Humanoid', 'Real-Time Telemetry'],
+    items: ['Flutter', 'Bluetooth Low Energy (BLE)', 'ROS2', 'Isaac Lab (RL / Sim2Real)', 'Unitree G1 Humanoid'],
   },
 ];
 
