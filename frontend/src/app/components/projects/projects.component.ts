@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { PROJECTS } from '../../data/portfolio.data';
+import { RevealDirective } from '../../directives/reveal.directive';
 
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [],
+  imports: [RevealDirective],
   templateUrl: './projects.component.html',
 })
 export class ProjectsComponent {

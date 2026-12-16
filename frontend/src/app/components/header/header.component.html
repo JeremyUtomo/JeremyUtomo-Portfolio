@@ -6,7 +6,7 @@
   >
     <a
       href="#top"
-      class="font-serif text-[1.35rem] font-medium tracking-[-0.015em] text-ink hover:text-accent transition-colors"
+      class="font-serif text-[1.35rem] font-medium tracking-[-0.015em] text-ink hover:text-accent transition-colors duration-300"
     >
       {{ profile.name }}
     </a>
@@ -15,11 +15,12 @@
       @for (item of navItems; track item.id) {
         <a
           [href]="'#' + item.id"
-          [class]="
-            isActive(item.id)
-              ? 'text-sm font-medium text-accent transition-colors'
-              : 'text-sm text-ink-secondary hover:text-ink transition-colors'
-          "
+          class="editorial-link text-sm transition-colors duration-300"
+          [class.is-active]="isActive(item.id)"
+          [class.text-accent]="isActive(item.id)"
+          [class.font-medium]="isActive(item.id)"
+          [class.text-ink-secondary]="!isActive(item.id)"
+          [class.hover:text-ink]="!isActive(item.id)"
         >
           {{ item.label }}
         </a>
@@ -28,11 +29,11 @@
       <a
         [href]="profile.cvPath"
         [attr.download]="profile.cvFileName"
-        class="ml-2 inline-flex items-center gap-1.5 border border-ink px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider text-ink hover:bg-ink hover:text-paper transition-colors"
+        class="group ml-2 inline-flex items-center gap-1.5 border border-ink px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider text-ink hover:bg-ink hover:text-paper transition-colors duration-300"
       >
         <span>CV</span>
         <svg
-          class="w-3.5 h-3.5"
+          class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-y-0.5"
           viewBox="0 0 16 16"
           fill="none"
           stroke="currentColor"
@@ -62,6 +63,12 @@
       }
     </button>
   </div>
+
+  <div
+    class="pointer-events-none absolute left-0 bottom-[-1px] h-[2px] w-full bg-accent origin-left will-change-transform"
+    [style.transform]="'scaleX(' + scrollProgress + ')'"
+    aria-hidden="true"
+  ></div>
 
   @if (mobileMenuOpen) {
     <div class="md:hidden border-t border-rule bg-paper-elevated px-6 py-5 flex flex-col gap-4">

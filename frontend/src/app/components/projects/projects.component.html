@@ -1,8 +1,10 @@
 <section
   id="projects"
-  class="border-t border-rule max-w-editorial mx-auto px-6 md:px-10 py-20 md:py-24"
+  class="max-w-editorial mx-auto px-6 md:px-10 pb-20 md:pb-24"
 >
-  <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+  <div appReveal revealVariant="line" class="h-px w-full bg-rule mb-20 md:mb-24" aria-hidden="true"></div>
+
+  <div appReveal class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
     <div>
       <p class="font-mono text-xs uppercase tracking-[0.14em] text-accent mb-2.5">
         02 / Selected Work
@@ -17,17 +19,19 @@
   </div>
 
   <div class="space-y-4">
-    @for (project of projects; track project.index) {
+    @for (project of projects; track project.index; let i = $index) {
       <article
-        [class]="
-          isExpanded(project.index)
-            ? 'border border-accent/60 bg-paper-elevated transition-colors'
-            : 'border border-rule bg-paper-elevated hover:border-rule-strong transition-colors'
-        "
+        appReveal
+        [revealDelay]="i * 85"
+        class="case-study-card border bg-paper-elevated"
+        [class.is-open]="isExpanded(project.index)"
+        [class.border-rule-strong]="isExpanded(project.index)"
+        [class.border-rule]="!isExpanded(project.index)"
+        [class.hover:border-rule-strong]="!isExpanded(project.index)"
       >
         <button
           type="button"
-          class="w-full text-left p-6 sm:p-8 flex flex-col gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+          class="group w-full text-left p-6 sm:p-8 flex flex-col gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
           (click)="toggle(project.index)"
           [attr.aria-expanded]="isExpanded(project.index)"
         >
@@ -41,20 +45,30 @@
             </div>
 
             <span
-              class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-ink-secondary"
+              class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ink-secondary group-hover:text-ink transition-colors duration-200"
             >
               <span>{{ isExpanded(project.index) ? 'Close' : 'Case study' }}</span>
               <span
-                class="w-5 h-5 border border-rule-strong inline-flex items-center justify-center text-sm leading-none transition-transform"
+                class="w-5 h-5 border border-rule-strong group-hover:border-accent inline-flex items-center justify-center transition-colors duration-200"
               >
-                {{ isExpanded(project.index) ? '−' : '+' }}
+                <svg
+                  class="w-3 h-3 transition-transform duration-300"
+                  [class.rotate-45]="isExpanded(project.index)"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  aria-hidden="true"
+                >
+                  <path d="M6 2v8M2 6h8" stroke-linecap="round" />
+                </svg>
               </span>
             </span>
           </div>
 
           <div class="grid lg:grid-cols-12 gap-4 lg:gap-8 items-baseline w-full">
             <div class="lg:col-span-5">
-              <h3 class="font-serif text-2xl sm:text-[1.6rem] leading-snug text-ink">
+              <h3 class="font-serif text-2xl sm:text-[1.6rem] leading-snug text-ink group-hover:text-accent transition-colors duration-300">
                 {{ project.title }}
               </h3>
               <p class="text-xs font-mono text-ink-muted mt-1.5">
@@ -82,7 +96,7 @@
             <div
               class="border-t border-rule mx-6 sm:mx-8 py-6 sm:py-7 grid md:grid-cols-3 gap-6 md:gap-8"
             >
-              <div>
+              <div class="case-study-col">
                 <h4 class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent mb-2">
                   Problem
                 </h4>
@@ -91,7 +105,7 @@
                 </p>
               </div>
 
-              <div>
+              <div class="case-study-col">
                 <h4 class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent mb-2">
                   Technical Approach
                 </h4>
@@ -100,7 +114,7 @@
                 </p>
               </div>
 
-              <div>
+              <div class="case-study-col">
                 <h4 class="font-mono text-[11px] uppercase tracking-[0.14em] text-accent mb-2">
                   Outcome
                 </h4>

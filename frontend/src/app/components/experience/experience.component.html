@@ -1,9 +1,11 @@
 <section
   id="experience"
-  class="border-t border-rule max-w-editorial mx-auto px-6 md:px-10 py-20 md:py-24"
+  class="max-w-editorial mx-auto px-6 md:px-10 pb-20 md:pb-24"
 >
+  <div appReveal revealVariant="line" class="h-px w-full bg-rule mb-20 md:mb-24" aria-hidden="true"></div>
+
   <div class="grid md:grid-cols-12 gap-10 md:gap-12">
-    <div class="md:col-span-4">
+    <div appReveal class="md:col-span-4">
       <p class="font-mono text-xs uppercase tracking-[0.14em] text-accent mb-2.5">
         01 / Experience
       </p>
@@ -17,8 +19,12 @@
     </div>
 
     <div class="md:col-span-8 divide-y divide-rule">
-      @for (item of experiences; track item.company; let first = $first) {
-        <article [class]="first ? 'pb-10' : 'py-10 last:pb-0'">
+      @for (item of experiences; track item.company; let first = $first; let i = $index) {
+        <article
+          appReveal
+          [revealDelay]="i * 90"
+          [class]="first ? 'pb-10' : 'py-10 last:pb-0'"
+        >
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="font-mono text-xs text-ink-muted tracking-wide">
               {{ item.period }}
@@ -57,7 +63,7 @@
           <div class="flex flex-wrap gap-2">
             @for (tag of item.tags; track tag) {
               <span
-                class="font-mono text-[11px] text-ink-secondary border border-rule bg-paper-elevated px-2.5 py-1"
+                class="font-mono text-[11px] text-ink-secondary border border-rule bg-paper-elevated px-2.5 py-1 hover:border-rule-strong transition-colors duration-200"
               >
                 {{ tag }}
               </span>

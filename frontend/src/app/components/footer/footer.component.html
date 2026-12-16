@@ -3,7 +3,7 @@
   class="border-t border-rule bg-paper-subtle/60"
 >
   <div class="max-w-editorial mx-auto px-6 md:px-10 py-16 md:py-20">
-    <div class="grid md:grid-cols-12 gap-10 items-end pb-12 border-b border-rule">
+    <div appReveal class="grid md:grid-cols-12 gap-10 items-end pb-12 border-b border-rule">
       <div class="md:col-span-7">
         <p class="font-mono text-xs uppercase tracking-[0.14em] text-accent mb-3">
           Contact
@@ -13,7 +13,7 @@
         </h2>
         <a
           [href]="'mailto:' + profile.email"
-          class="inline-block font-serif italic text-2xl sm:text-3xl text-accent hover:text-accent-hover transition-colors underline underline-offset-8 decoration-accent/40 hover:decoration-accent"
+          class="editorial-link inline-block font-serif italic text-2xl sm:text-3xl text-accent hover:text-accent-hover transition-colors duration-300"
         >
           {{ profile.email }}
         </a>
@@ -24,24 +24,27 @@
           [href]="profile.linkedin"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-ink-secondary hover:text-accent transition-colors"
+          class="editorial-link group inline-flex items-center gap-1 text-ink-secondary hover:text-accent transition-colors duration-300"
         >
-          LinkedIn ↗
+          <span>LinkedIn</span>
+          <span class="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
         </a>
         <a
           [href]="profile.github"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-ink-secondary hover:text-accent transition-colors"
+          class="editorial-link group inline-flex items-center gap-1 text-ink-secondary hover:text-accent transition-colors duration-300"
         >
-          GitHub ↗
+          <span>GitHub</span>
+          <span class="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
         </a>
         <a
           [href]="profile.cvPath"
           [attr.download]="profile.cvFileName"
-          class="text-ink font-medium hover:text-accent transition-colors"
+          class="editorial-link group inline-flex items-center gap-1 text-ink font-medium hover:text-accent transition-colors duration-300"
         >
-          Download CV ↓
+          <span>Download CV</span>
+          <span class="inline-block transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
         </a>
       </div>
     </div>

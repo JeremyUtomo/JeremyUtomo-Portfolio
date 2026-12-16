@@ -4,40 +4,44 @@
 >
   <div class="grid lg:grid-cols-12 gap-12 lg:gap-12 items-start">
     <div class="lg:col-span-7 flex flex-col">
-      <div class="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] text-ink-muted mb-6">
+      <div
+        class="hero-stagger hero-delay-1 inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] text-ink-muted mb-6"
+      >
         <span class="w-2 h-2 rounded-full bg-accent inline-block"></span>
         <span>{{ profile.role }} · {{ profile.location }}</span>
       </div>
 
       <h1
-        class="font-serif text-[2.45rem] sm:text-[3.25rem] lg:text-[3.7rem] font-normal leading-[1.07] tracking-[-0.02em] text-ink mb-7"
+        class="hero-stagger hero-delay-2 font-serif text-[2.45rem] sm:text-[3.25rem] lg:text-[3.7rem] font-normal leading-[1.07] tracking-[-0.02em] text-ink mb-7"
       >
         Building backend systems, cross-platform software,
         <span class="italic text-accent">and the occasional humanoid robot.</span>
       </h1>
 
-      <p class="text-base sm:text-[1.08rem] leading-[1.7] text-ink-secondary max-w-xl mb-9">
+      <p
+        class="hero-stagger hero-delay-3 text-base sm:text-[1.08rem] leading-[1.7] text-ink-secondary max-w-xl mb-9"
+      >
         I'm Jeremy Utomo, currently working full-time as an R&amp;D Software Engineer at
         <span class="text-ink font-medium">Observator Instruments</span>, focusing on Windows and
         Linux installation workflows and platform monitoring. In February 2027, I'll begin the
         Pre-Master and MSc in Software Engineering at the University of Amsterdam.
       </p>
 
-      <div class="flex flex-wrap items-center gap-3.5 mb-12">
+      <div class="hero-stagger hero-delay-4 flex flex-wrap items-center gap-3.5 mb-12">
         <a
           href="#projects"
-          class="bg-ink text-paper px-6 py-3 text-sm font-medium hover:bg-accent transition-colors"
+          class="bg-ink text-paper px-6 py-3 text-sm font-medium hover:bg-accent hover:-translate-y-px transition-all duration-300"
         >
           View Case Studies
         </a>
         <a
           [href]="profile.cvPath"
           [attr.download]="profile.cvFileName"
-          class="border border-rule-strong bg-paper-elevated text-ink px-6 py-3 text-sm font-medium hover:border-ink transition-colors inline-flex items-center gap-2"
+          class="group border border-rule-strong bg-paper-elevated text-ink px-6 py-3 text-sm font-medium hover:border-ink hover:-translate-y-px transition-all duration-300 inline-flex items-center gap-2"
         >
           <span>Download CV (PDF)</span>
           <svg
-            class="w-4 h-4 text-accent"
+            class="w-4 h-4 text-accent transition-transform duration-300 group-hover:translate-y-0.5"
             viewBox="0 0 16 16"
             fill="none"
             stroke="currentColor"
@@ -49,13 +53,15 @@
         </a>
         <a
           href="#contact"
-          class="px-3 py-3 text-sm text-ink-secondary hover:text-accent transition-colors underline underline-offset-4 decoration-rule-strong hover:decoration-accent"
+          class="editorial-link px-2 py-2 text-sm text-ink-secondary hover:text-accent transition-colors duration-300"
         >
           Get in touch
         </a>
       </div>
 
-      <dl class="grid sm:grid-cols-3 gap-6 pt-7 border-t border-rule">
+      <div class="hero-rule h-px w-full bg-rule mb-7" aria-hidden="true"></div>
+
+      <dl class="hero-stagger hero-delay-5 grid sm:grid-cols-3 gap-6">
         <div>
           <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-1">
             Current Role
@@ -96,17 +102,19 @@
 
     <div class="lg:col-span-5 lg:pl-4">
       <figure class="max-w-[360px] lg:max-w-none mx-auto lg:mx-0">
-        <div class="aspect-[4/5] w-full bg-paper-subtle border border-rule p-2.5">
+        <div class="hero-portrait-frame group aspect-[4/5] w-full bg-paper-subtle border border-rule p-2.5">
           <div class="w-full h-full overflow-hidden bg-paper-subtle">
-            <img
-              src="assets/CV-foto.jpg"
-              alt="Portrait of Jeremy Utomo"
-              class="w-full h-full object-cover object-[48%_14%] scale-[1.24] origin-top"
-            />
+            <div class="hero-portrait-settle w-full h-full">
+              <img
+                src="assets/CV-foto.jpg"
+                alt="Portrait of Jeremy Utomo"
+                class="w-full h-full object-cover object-[48%_14%] scale-[1.24] origin-top transition-transform duration-700 ease-out group-hover:scale-[1.28]"
+              />
+            </div>
           </div>
         </div>
         <figcaption
-          class="mt-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted"
+          class="hero-stagger hero-delay-5 mt-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted"
         >
           <span>Jeremy Utomo</span>
           <span>NL · Full-Stack &amp; R&amp;D</span>
