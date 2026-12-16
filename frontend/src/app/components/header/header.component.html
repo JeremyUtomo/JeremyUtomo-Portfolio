@@ -1,79 +1,91 @@
 <header
-  class="bg-surface/90 backdrop-blur-sm shadow-sm sticky top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto"
+  class="sticky top-0 z-50 w-full bg-paper/90 backdrop-blur-md border-b border-rule"
 >
-  <div class="font-headline-md text-headline-md font-bold text-primary">
-    Jeremy Utomo
-  </div>
-
-  <nav class="hidden md:flex gap-gutter items-center">
-    <a
-      [class]="isActive('about') ? 'text-primary border-b-2 border-primary pb-1 font-label-sm text-label-sm' : 'text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm'"
-      href="#about"
-      >About</a
-    >
-    <a
-      [class]="isActive('stack') ? 'text-primary border-b-2 border-primary pb-1 font-label-sm text-label-sm' : 'text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm'"
-      href="#stack"
-      >Stack</a
-    >
-    <a
-      [class]="isActive('projects') ? 'text-primary border-b-2 border-primary pb-1 font-label-sm text-label-sm' : 'text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm'"
-      href="#projects"
-      >Projects</a
-    >
-    <a
-      [class]="isActive('education') ? 'text-primary border-b-2 border-primary pb-1 font-label-sm text-label-sm' : 'text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm'"
-      href="#education"
-      >Education</a
-    >
-    <a
-      [class]="isActive('contact') ? 'text-primary border-b-2 border-primary pb-1 font-label-sm text-label-sm' : 'text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm'"
-      href="#contact"
-      >Contact</a
-    >
-  </nav>
-
-  <button
-    class="md:hidden text-on-surface flex items-center"
-    (click)="toggleMobileMenu()"
-  >
-    <span class="material-symbols-outlined">menu</span>
-  </button>
-</header>
-
-@if (mobileMenuOpen) {
   <div
-    class="md:hidden bg-surface shadow-md flex flex-col gap-4 px-margin-mobile py-6 sticky top-[72px] z-40"
+    class="max-w-editorial mx-auto px-6 md:px-10 h-[72px] flex items-center justify-between"
   >
     <a
-      [class]="isActive('about') ? 'text-primary font-label-sm text-label-sm' : 'text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm'"
-      href="#about"
-      (click)="toggleMobileMenu()"
-      >About</a
+      href="#top"
+      class="font-serif text-[1.35rem] font-medium tracking-[-0.015em] text-ink hover:text-accent transition-colors"
     >
-    <a
-      [class]="isActive('stack') ? 'text-primary font-label-sm text-label-sm' : 'text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm'"
-      href="#stack"
+      {{ profile.name }}
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8" aria-label="Primary">
+      @for (item of navItems; track item.id) {
+        <a
+          [href]="'#' + item.id"
+          [class]="
+            isActive(item.id)
+              ? 'text-sm font-medium text-accent transition-colors'
+              : 'text-sm text-ink-secondary hover:text-ink transition-colors'
+          "
+        >
+          {{ item.label }}
+        </a>
+      }
+
+      <a
+        [href]="profile.cvPath"
+        [attr.download]="profile.cvFileName"
+        class="ml-2 inline-flex items-center gap-1.5 border border-ink px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider text-ink hover:bg-ink hover:text-paper transition-colors"
+      >
+        <span>CV</span>
+        <svg
+          class="w-3.5 h-3.5"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="M8 2.5v8m0 0L4.75 7.25M8 10.5l3.25-3.25M3 13.5h10" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </nav>
+
+    <button
+      type="button"
+      class="md:hidden inline-flex items-center justify-center w-10 h-10 -mr-2 text-ink"
       (click)="toggleMobileMenu()"
-      >Stack</a
+      [attr.aria-expanded]="mobileMenuOpen"
+      aria-label="Toggle navigation menu"
     >
-    <a
-      [class]="isActive('projects') ? 'text-primary font-label-sm text-label-sm' : 'text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm'"
-      href="#projects"
-      (click)="toggleMobileMenu()"
-      >Projects</a
-    >
-    <a
-      [class]="isActive('education') ? 'text-primary font-label-sm text-label-sm' : 'text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm'"
-      href="#education"
-      (click)="toggleMobileMenu()"
-      >Education</a
-    >
-    <a
-      class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm"
-      href="#contact"
-      (click)="toggleMobileMenu()"
-      >Contact</a
-    >
+      @if (!mobileMenuOpen) {
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+        </svg>
+      } @else {
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+        </svg>
+      }
+    </button>
   </div>
-}
+
+  @if (mobileMenuOpen) {
+    <div class="md:hidden border-t border-rule bg-paper-elevated px-6 py-5 flex flex-col gap-4">
+      @for (item of navItems; track item.id) {
+        <a
+          [href]="'#' + item.id"
+          (click)="closeMobileMenu()"
+          [class]="
+            isActive(item.id)
+              ? 'text-base font-medium text-accent'
+              : 'text-base text-ink-secondary hover:text-ink'
+          "
+        >
+          {{ item.label }}
+        </a>
+      }
+      <a
+        [href]="profile.cvPath"
+        [attr.download]="profile.cvFileName"
+        (click)="closeMobileMenu()"
+        class="mt-2 inline-flex items-center justify-center gap-2 border border-ink px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-ink hover:bg-ink hover:text-paper transition-colors"
+      >
+        <span>Download CV (PDF)</span>
+      </a>
+    </div>
+  }
+</header>

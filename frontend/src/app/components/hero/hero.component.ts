@@ -1,10 +1,12 @@
 import { Component } from '@angular/core';
-import { TerminalComponent } from '../terminal/terminal.component';
+import { PROFILE } from '../../data/portfolio.data';
 
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [TerminalComponent],
+  imports: [],
   templateUrl: './hero.component.html',
 })
-export class HeroComponent {}
+export class HeroComponent {
+  readonly profile = PROFILE;
+}

@@ -1,48 +1,117 @@
 <section
-  class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-20 md:py-32 grid md:grid-cols-2 gap-gutter items-center"
+  id="top"
+  class="max-w-editorial mx-auto px-6 md:px-10 pt-14 pb-20 md:pt-24 md:pb-28"
 >
-  <div class="flex flex-col gap-6">
-    <div class="flex flex-col gap-2">
-      <h2
-        class="font-label-sm text-label-sm text-secondary uppercase tracking-widest"
-      >
-        Junior Software Engineer
-      </h2>
+  <div class="grid lg:grid-cols-12 gap-12 lg:gap-12 items-start">
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] text-ink-muted mb-6">
+        <span class="w-2 h-2 rounded-full bg-accent inline-block"></span>
+        <span>{{ profile.role }} · {{ profile.location }}</span>
+      </div>
+
       <h1
-        class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary"
+        class="font-serif text-[2.45rem] sm:text-[3.25rem] lg:text-[3.7rem] font-normal leading-[1.07] tracking-[-0.02em] text-ink mb-7"
       >
-        Engineering reliable software across the full stack.
+        Building backend systems, cross-platform software,
+        <span class="italic text-accent">and the occasional humanoid robot.</span>
       </h1>
+
+      <p class="text-base sm:text-[1.08rem] leading-[1.7] text-ink-secondary max-w-xl mb-9">
+        I'm Jeremy Utomo, currently working full-time as an R&amp;D Software Engineer at
+        <span class="text-ink font-medium">Observator Instruments</span>, focusing on Windows and
+        Linux installation workflows and platform monitoring. In February 2027, I'll begin the
+        Pre-Master and MSc in Software Engineering at the University of Amsterdam.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3.5 mb-12">
+        <a
+          href="#projects"
+          class="bg-ink text-paper px-6 py-3 text-sm font-medium hover:bg-accent transition-colors"
+        >
+          View Case Studies
+        </a>
+        <a
+          [href]="profile.cvPath"
+          [attr.download]="profile.cvFileName"
+          class="border border-rule-strong bg-paper-elevated text-ink px-6 py-3 text-sm font-medium hover:border-ink transition-colors inline-flex items-center gap-2"
+        >
+          <span>Download CV (PDF)</span>
+          <svg
+            class="w-4 h-4 text-accent"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <path d="M8 2.5v8m0 0L4.75 7.25M8 10.5l3.25-3.25M3 13.5h10" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a
+          href="#contact"
+          class="px-3 py-3 text-sm text-ink-secondary hover:text-accent transition-colors underline underline-offset-4 decoration-rule-strong hover:decoration-accent"
+        >
+          Get in touch
+        </a>
+      </div>
+
+      <dl class="grid sm:grid-cols-3 gap-6 pt-7 border-t border-rule">
+        <div>
+          <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-1">
+            Current Role
+          </dt>
+          <dd class="text-sm font-medium text-ink">
+            Observator Instruments
+          </dd>
+          <dd class="text-xs text-ink-muted mt-0.5">
+            R&amp;D Engineer · <span class="whitespace-nowrap">Sep 2026–Present</span>
+          </dd>
+        </div>
+
+        <div>
+          <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-1">
+            Upcoming Study
+          </dt>
+          <dd class="text-sm font-medium text-ink">
+            University of Amsterdam
+          </dd>
+          <dd class="text-xs text-ink-muted mt-0.5">
+            MSc SE · <span class="whitespace-nowrap">2027–2028</span>
+          </dd>
+        </div>
+
+        <div>
+          <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-1">
+            Core Focus
+          </dt>
+          <dd class="text-sm font-medium text-ink">
+            Full-Stack &amp; Backend
+          </dd>
+          <dd class="text-xs text-ink-muted mt-0.5">
+            Cloud, Packaging &amp; Robotics
+          </dd>
+        </div>
+      </dl>
     </div>
 
-    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
-      From programming autonomous robots to building full-stack apps and automating CI/CD pipelines. A curious and team-oriented problem solver, eager to build and ship quality software.
-    </p>
-
-    <div class="flex gap-4 mt-4">
-      <a
-        class="bg-primary text-on-primary font-label-sm text-label-sm px-8 py-3 rounded hover:opacity-90 transition-opacity text-center"
-        href="#projects"
-      >
-        View Projects
-      </a>
-      <a
-        class="border border-primary text-primary font-label-sm text-label-sm px-8 py-3 rounded hover:bg-surface-container transition-colors text-center"
-        href="#contact"
-      >
-        Contact Me
-      </a>
+    <div class="lg:col-span-5 lg:pl-4">
+      <figure class="max-w-[360px] lg:max-w-none mx-auto lg:mx-0">
+        <div class="aspect-[4/5] w-full bg-paper-subtle border border-rule p-2.5">
+          <div class="w-full h-full overflow-hidden bg-paper-subtle">
+            <img
+              src="assets/CV-foto.jpg"
+              alt="Portrait of Jeremy Utomo"
+              class="w-full h-full object-cover object-[48%_14%] scale-[1.24] origin-top"
+            />
+          </div>
+        </div>
+        <figcaption
+          class="mt-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted"
+        >
+          <span>Jeremy Utomo</span>
+          <span>NL · Full-Stack &amp; R&amp;D</span>
+        </figcaption>
+      </figure>
     </div>
-  </div>
-
-  <div class="flex flex-col gap-6 items-center justify-center">
-    <div class="w-56 h-56 md:w-64 md:h-64 rounded-full overflow-hidden shadow-[0_4px_20px_rgba(26,54,93,0.12)] border-4 border-surface-container-high flex-shrink-0">
-      <img
-        alt="Jeremy Utomo profile photo"
-        class="w-full h-full object-cover"
-        src="assets/CV-foto.jpg"
-      />
-    </div>
-    <app-terminal></app-terminal>
   </div>
 </section>

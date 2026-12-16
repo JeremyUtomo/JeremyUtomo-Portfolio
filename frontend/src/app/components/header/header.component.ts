@@ -1,4 +1,5 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy } from '@angular/core';
+import { PROFILE } from '../../data/portfolio.data';
 
 @Component({
   selector: 'app-header',
@@ -6,14 +7,22 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
   imports: [],
   templateUrl: './header.component.html',
 })
-export class HeaderComponent implements OnInit, OnDestroy {
+export class HeaderComponent implements AfterViewInit, OnDestroy {
+  readonly profile = PROFILE;
+  readonly navItems = [
+    { id: 'experience', label: 'Experience' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'stack', label: 'Stack' },
+    { id: 'education', label: 'Education' },
+    { id: 'about', label: 'About' },
+  ];
+
   mobileMenuOpen = false;
-  activeSection = 'about';
+  activeSection = '';
 
-  private observer!: IntersectionObserver;
+  private observer?: IntersectionObserver;
 
-  ngOnInit(): void {
-    const sections = ['about', 'stack', 'projects', 'education', 'contact'];
+  ngAfterViewInit(): void {
     this.observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -22,10 +31,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
           }
         }
       },
-      { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
+      { rootMargin: '-30% 0px -60% 0px', threshold: 0 }
     );
-    for (const id of sections) {
-      const el = document.getElementById(id);
+
+    for (const item of this.navItems) {
+      const el = document.getElementById(item.id);
       if (el) this.observer.observe(el);
     }
   }
@@ -36,6 +46,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   toggleMobileMenu(): void {
     this.mobileMenuOpen = !this.mobileMenuOpen;
+  }
+
+  closeMobileMenu(): void {
+    this.mobileMenuOpen = false;
   }
 
   isActive(section: string): boolean {

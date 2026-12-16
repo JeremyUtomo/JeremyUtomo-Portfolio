@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { HeaderComponent } from './components/header/header.component';
 import { HeroComponent } from './components/hero/hero.component';
-import { AboutComponent } from './components/about/about.component';
-import { StackComponent } from './components/stack/stack.component';
+import { ExperienceComponent } from './components/experience/experience.component';
 import { ProjectsComponent } from './components/projects/projects.component';
+import { StackComponent } from './components/stack/stack.component';
 import { EducationComponent } from './components/education/education.component';
+import { AboutComponent } from './components/about/about.component';
 import { FooterComponent } from './components/footer/footer.component';
 
 @Component({
@@ -13,10 +14,11 @@ import { FooterComponent } from './components/footer/footer.component';
   imports: [
     HeaderComponent,
     HeroComponent,
-    AboutComponent,
-    StackComponent,
+    ExperienceComponent,
     ProjectsComponent,
+    StackComponent,
     EducationComponent,
+    AboutComponent,
     FooterComponent,
   ],
   templateUrl: './app.component.html',

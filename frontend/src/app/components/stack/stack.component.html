@@ -1,112 +1,37 @@
 <section
-  class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-20 md:py-32"
   id="stack"
+  class="border-t border-rule max-w-editorial mx-auto px-6 md:px-10 py-20 md:py-24"
 >
-  <div class="text-center mb-16">
-    <h2 class="font-headline-md text-headline-md text-primary mb-4">
-      Technical Proficiency
-    </h2>
-    <p
-      class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto"
-    >
-      Core competencies across software development, cloud architecture, and robotics.
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+    <div>
+      <p class="font-mono text-xs uppercase tracking-[0.14em] text-accent mb-2.5">
+        03 / Capabilities
+      </p>
+      <h2 class="font-serif text-3xl sm:text-[2.15rem] leading-tight text-ink">
+        Technical Stack
+      </h2>
+    </div>
+    <p class="text-sm text-ink-muted max-w-sm">
+      Languages, frameworks, and tooling used in production R&amp;D, internships, and shipped
+      projects.
     </p>
   </div>
 
-  <div class="grid md:grid-cols-3 gap-8">
-    <!-- Languages -->
-    <div
-      class="bg-surface-container-lowest rounded-xl p-8 shadow-[0_4px_20px_rgba(26,54,93,0.05)] hover:shadow-[0_8px_30px_rgba(26,54,93,0.1)] transition-shadow border border-transparent hover:border-secondary"
-    >
-      <div class="flex items-center gap-3 mb-6">
-        <span class="material-symbols-outlined text-secondary text-2xl"
-          >code</span
-        >
-        <h3
-          class="font-label-sm text-label-sm uppercase tracking-widest text-primary"
-        >
-          Languages
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-rule bg-paper-elevated">
+    @for (group of skillGroups; track group.category) {
+      <div class="border-r border-b border-rule p-6 sm:p-7 flex flex-col">
+        <h3 class="font-mono text-xs uppercase tracking-[0.13em] text-accent mb-5">
+          {{ group.category }}
         </h3>
+        <ul class="space-y-2.5">
+          @for (item of group.items; track item) {
+            <li class="text-sm text-ink flex items-center gap-2.5">
+              <span class="w-1 h-1 rounded-full bg-rule-strong shrink-0" aria-hidden="true"></span>
+              <span>{{ item }}</span>
+            </li>
+          }
+        </ul>
       </div>
-      <div class="flex flex-col gap-4">
-        @for (skill of languages; track skill.name) {
-          <div>
-            <div
-              class="flex justify-between font-label-sm text-label-sm mb-1 text-on-surface"
-            >
-              <span>{{ skill.name }}</span>
-            </div>
-            <div
-              class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden"
-            >
-              <div
-                class="bar-fill h-full bg-gradient-to-r from-primary to-secondary rounded-full"
-                [style]="'--bar-width:' + skill.level + '%'"
-              ></div>
-            </div>
-          </div>
-        }
-      </div>
-    </div>
-
-    <!-- Cloud & DevOps -->
-    <div
-      class="bg-surface-container-lowest rounded-xl p-8 shadow-[0_4px_20px_rgba(26,54,93,0.05)] hover:shadow-[0_8px_30px_rgba(26,54,93,0.1)] transition-shadow border border-transparent hover:border-secondary"
-    >
-      <div class="flex items-center gap-3 mb-6">
-        <span class="material-symbols-outlined text-secondary text-2xl"
-          >cloud</span
-        >
-        <h3
-          class="font-label-sm text-label-sm uppercase tracking-widest text-primary"
-        >
-          Cloud &amp; DevOps
-        </h3>
-      </div>
-      <div class="flex flex-wrap gap-2">
-        @for (tag of cloudTags; track tag.name) {
-          <span
-            class="px-3 py-1 bg-secondary/10 text-secondary font-label-sm text-label-sm rounded-full"
-          >
-            {{ tag.name }}
-          </span>
-        }
-      </div>
-    </div>
-
-    <!-- Web & Databases -->
-    <div
-      class="bg-surface-container-lowest rounded-xl p-8 shadow-[0_4px_20px_rgba(26,54,93,0.05)] hover:shadow-[0_8px_30px_rgba(26,54,93,0.1)] transition-shadow border border-transparent hover:border-secondary"
-    >
-      <div class="flex items-center gap-3 mb-6">
-        <span class="material-symbols-outlined text-secondary text-2xl"
-          >database</span
-        >
-        <h3
-          class="font-label-sm text-label-sm uppercase tracking-widest text-primary"
-        >
-          Web, Mobile &amp; Databases
-        </h3>
-      </div>
-      <div class="flex flex-col gap-4">
-        @for (skill of webAndDb; track skill.name) {
-          <div>
-            <div
-              class="flex justify-between font-label-sm text-label-sm mb-1 text-on-surface"
-            >
-              <span>{{ skill.name }}</span>
-            </div>
-            <div
-              class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden"
-            >
-              <div
-                class="bar-fill h-full bg-gradient-to-r from-primary to-secondary rounded-full"
-                [style]="'--bar-width:' + skill.level + '%'"
-              ></div>
-            </div>
-          </div>
-        }
-      </div>
-    </div>
+    }
   </div>
 </section>
