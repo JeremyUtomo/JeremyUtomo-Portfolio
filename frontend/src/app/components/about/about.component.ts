@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { RevealDirective } from '../../directives/reveal.directive';
+import { DraftDirective } from '../../directives/draft.directive';
 
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [RevealDirective],
+  imports: [DraftDirective],
   templateUrl: './about.component.html',
 })
 export class AboutComponent {}

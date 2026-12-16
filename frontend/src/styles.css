@@ -15,120 +15,47 @@
   }
 }
 
-/* Editorial motion primitives */
 :root {
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes heroRise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes ruleDraw {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes portraitCurtain {
-  from {
-    clip-path: inset(100% 0 0 0);
-    opacity: 0.4;
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-    opacity: 1;
-  }
-}
-
-@keyframes portraitSettle {
-  from {
-    transform: scale(1.09);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-.hero-stagger {
+/* Live blueprint / drafting target states (no pre-intersection clip-path so IntersectionObserver always fires) */
+.draft-target {
   opacity: 0;
-  animation: heroRise 760ms var(--ease-editorial) forwards;
+  will-change: opacity, transform, clip-path;
 }
 
-.hero-delay-1 {
-  animation-delay: 60ms;
+.draft-heading.is-drafting {
+  opacity: calc(0.25 + var(--draft-p, 0) * 0.75);
+  clip-path: inset(0 calc((1 - var(--draft-p, 0)) * 100%) 0 0);
 }
 
-.hero-delay-2 {
-  animation-delay: 150ms;
+.draft-block.is-drafting {
+  opacity: calc(0.18 + var(--draft-p, 0) * 0.82);
+  clip-path: inset(0 0 calc((1 - var(--draft-p, 0)) * 100%) 0);
+  transform: translateY(calc((1 - var(--draft-p, 0)) * 10px));
 }
 
-.hero-delay-3 {
-  animation-delay: 250ms;
+.draft-frame.is-drafting {
+  opacity: calc(0.2 + var(--draft-p, 0) * 0.8);
+  clip-path: inset(calc((1 - var(--draft-p, 0)) * 100%) 0 0 0);
 }
 
-.hero-delay-4 {
-  animation-delay: 340ms;
-}
-
-.hero-delay-5 {
-  animation-delay: 440ms;
-}
-
-.hero-rule {
-  transform-origin: left center;
-  transform: scaleX(0);
-  animation: ruleDraw 900ms var(--ease-editorial) 360ms forwards;
-}
-
-.hero-portrait-frame {
-  clip-path: inset(100% 0 0 0);
-  animation: portraitCurtain 950ms var(--ease-editorial) 180ms forwards;
-}
-
-.hero-portrait-settle {
-  transform: scale(1.09);
-  transform-origin: center center;
-  animation: portraitSettle 1200ms var(--ease-editorial) 180ms forwards;
-}
-
-/* Scroll-triggered reveals */
-.reveal-up {
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 720ms var(--ease-editorial),
-    transform 720ms var(--ease-editorial);
-  will-change: opacity, transform;
-}
-
-.reveal-up.is-visible {
+.draft-line {
   opacity: 1;
-  transform: translateY(0);
-  will-change: auto;
-}
-
-.reveal-line {
   transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform 880ms var(--ease-editorial);
-  will-change: transform;
+  transform: scaleX(var(--draft-p, 0));
 }
 
-.reveal-line.is-visible {
-  transform: scaleX(1);
+.draft-target.is-drafted {
+  opacity: 1;
+  clip-path: none;
+  transform: none;
   will-change: auto;
+}
+
+.draft-line.is-drafted {
+  transform: scaleX(1);
 }
 
 /* Expandable case-study choreography */
@@ -196,7 +123,7 @@
   transition-delay: 220ms;
 }
 
-/* Editorial underline & icon micro-interactions */
+/* Editorial underline micro-interaction */
 .editorial-link {
   position: relative;
 }
@@ -221,28 +148,18 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-stagger,
-  .hero-rule,
-  .hero-portrait-frame,
-  .hero-portrait-settle {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-    clip-path: none !important;
+  .drafting-overlay {
+    display: none !important;
   }
 
-  .reveal-up,
-  .reveal-line,
+  .draft-target,
   .case-study-body,
   .case-study-col,
   .case-study-card::before,
   .editorial-link::after {
     transition: none !important;
-  }
-
-  .reveal-up,
-  .reveal-line {
     opacity: 1 !important;
     transform: none !important;
+    clip-path: none !important;
   }
 }

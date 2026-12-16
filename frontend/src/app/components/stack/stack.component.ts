@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import { SKILL_GROUPS } from '../../data/portfolio.data';
-import { RevealDirective } from '../../directives/reveal.directive';
+import { DraftDirective } from '../../directives/draft.directive';
 
 @Component({
   selector: 'app-stack',
   standalone: true,
-  imports: [RevealDirective],
+  imports: [DraftDirective],
   templateUrl: './stack.component.html',
 })
 export class StackComponent {
