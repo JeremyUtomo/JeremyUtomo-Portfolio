@@ -5,27 +5,21 @@
   <div class="grid lg:grid-cols-12 gap-12 lg:gap-12 items-start">
     <div class="lg:col-span-7 flex flex-col">
       <div
-        appDraft="heading"
-        [draftOrder]="1"
-        class="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] text-ink-muted mb-6"
+        class="hero-stagger hero-delay-1 inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] text-ink-muted mb-6"
       >
         <span class="w-2 h-2 rounded-full bg-accent inline-block"></span>
         <span>{{ profile.role }} · {{ profile.location }}</span>
       </div>
 
       <h1
-        appDraft="heading"
-        [draftOrder]="2"
-        class="font-serif text-[2.55rem] sm:text-[3.35rem] lg:text-[3.85rem] font-normal leading-[1.07] tracking-[-0.02em] text-ink mb-7"
+        class="hero-stagger hero-delay-2 font-serif text-[2.55rem] sm:text-[3.35rem] lg:text-[3.85rem] font-normal leading-[1.07] tracking-[-0.02em] text-ink mb-7"
       >
         Engineering reliable software
         <span class="italic text-accent">across the full stack.</span>
       </h1>
 
       <p
-        appDraft="block"
-        [draftOrder]="3"
-        class="text-base sm:text-[1.08rem] leading-[1.7] text-ink-secondary max-w-xl mb-9"
+        class="hero-stagger hero-delay-3 text-base sm:text-[1.08rem] leading-[1.7] text-ink-secondary max-w-xl mb-9"
       >
         I'm Jeremy Utomo, currently working full-time as an R&amp;D Software Engineer at
         <span class="text-ink font-medium">Observator Instruments</span>, focusing on Windows and
@@ -33,11 +27,7 @@
         Pre-Master and MSc in Software Engineering at the University of Amsterdam.
       </p>
 
-      <div
-        appDraft="block"
-        [draftOrder]="4"
-        class="flex flex-wrap items-center gap-3.5 mb-12"
-      >
+      <div class="hero-stagger hero-delay-4 flex flex-wrap items-center gap-3.5 mb-12">
         <a
           href="#projects"
           class="bg-ink text-paper px-6 py-3 text-sm font-medium hover:bg-accent hover:-translate-y-px transition-all duration-300"
@@ -69,13 +59,9 @@
         </a>
       </div>
 
-      <div appDraft="line" [draftOrder]="5" class="h-px w-full bg-rule mb-7" aria-hidden="true"></div>
+      <div class="hero-rule h-px w-full bg-rule mb-7" aria-hidden="true"></div>
 
-      <dl
-        appDraft="block"
-        [draftOrder]="6"
-        class="grid sm:grid-cols-3 gap-6"
-      >
+      <dl class="hero-stagger hero-delay-5 grid sm:grid-cols-3 gap-6">
         <div>
           <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted mb-1">
             Current Role
@@ -116,23 +102,19 @@
 
     <div class="lg:col-span-5 lg:pl-4">
       <figure class="max-w-[360px] lg:max-w-none mx-auto lg:mx-0">
-        <div
-          appDraft="frame"
-          [draftOrder]="3"
-          class="group aspect-[4/5] w-full bg-paper-subtle border border-rule p-2.5"
-        >
+        <div class="hero-portrait-frame group aspect-[4/5] w-full bg-paper-subtle border border-rule p-2.5">
           <div class="w-full h-full overflow-hidden bg-paper-subtle">
-            <img
-              src="assets/CV-foto.jpg"
-              alt="Portrait of Jeremy Utomo"
-              class="w-full h-full object-cover object-[48%_14%] scale-[1.24] origin-top transition-transform duration-700 ease-out group-hover:scale-[1.28]"
-            />
+            <div class="hero-portrait-settle w-full h-full">
+              <img
+                src="assets/CV-foto.jpg"
+                alt="Portrait of Jeremy Utomo"
+                class="w-full h-full object-cover object-[48%_14%] scale-[1.24] origin-top transition-transform duration-700 ease-out group-hover:scale-[1.28]"
+              />
+            </div>
           </div>
         </div>
         <figcaption
-          appDraft="heading"
-          [draftOrder]="6"
-          class="mt-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted"
+          class="hero-stagger hero-delay-5 mt-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted"
         >
           <span>Jeremy Utomo</span>
           <span>NL · Full-Stack &amp; R&amp;D</span>

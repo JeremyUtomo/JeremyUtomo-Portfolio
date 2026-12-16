@@ -7,13 +7,11 @@ import { StackComponent } from './components/stack/stack.component';
 import { EducationComponent } from './components/education/education.component';
 import { AboutComponent } from './components/about/about.component';
 import { FooterComponent } from './components/footer/footer.component';
-import { DraftingOverlayComponent } from './components/drafting-overlay/drafting-overlay.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
-    DraftingOverlayComponent,
     HeaderComponent,
     HeroComponent,
     ExperienceComponent,

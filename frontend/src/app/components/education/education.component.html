@@ -2,10 +2,10 @@
   id="education"
   class="max-w-editorial mx-auto px-6 md:px-10 pb-20 md:pb-24"
 >
-  <div appDraft="line" [draftOrder]="0" class="h-px w-full bg-rule mb-20 md:mb-24" aria-hidden="true"></div>
+  <div appReveal revealVariant="line" class="h-px w-full bg-rule mb-20 md:mb-24" aria-hidden="true"></div>
 
   <div class="grid md:grid-cols-12 gap-10 md:gap-12">
-    <div appDraft="heading" [draftOrder]="1" class="md:col-span-4">
+    <div appReveal class="md:col-span-4">
       <p class="font-mono text-xs uppercase tracking-[0.14em] text-accent mb-2.5">
         04 / Education
       </p>
@@ -21,8 +21,8 @@
     <div class="md:col-span-8 divide-y divide-rule">
       @for (item of education; track item.degree; let first = $first; let i = $index) {
         <article
-          appDraft="block"
-          [draftOrder]="i + 2"
+          appReveal
+          [revealDelay]="i * 85"
           [class]="first ? 'pb-8' : 'py-8 last:pb-0'"
         >
           <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">

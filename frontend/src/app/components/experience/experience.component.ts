@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import { EXPERIENCES } from '../../data/portfolio.data';
-import { DraftDirective } from '../../directives/draft.directive';
+import { RevealDirective } from '../../directives/reveal.directive';
 
 @Component({
   selector: 'app-experience',
   standalone: true,
-  imports: [DraftDirective],
+  imports: [RevealDirective],
   templateUrl: './experience.component.html',
 })
 export class ExperienceComponent {

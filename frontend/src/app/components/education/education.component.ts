@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import { EDUCATION } from '../../data/portfolio.data';
-import { DraftDirective } from '../../directives/draft.directive';
+import { RevealDirective } from '../../directives/reveal.directive';
 
 @Component({
   selector: 'app-education',
   standalone: true,
-  imports: [DraftDirective],
+  imports: [RevealDirective],
   templateUrl: './education.component.html',
 })
 export class EducationComponent {
