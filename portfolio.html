@@ -3,600 +3,473 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jeremy Utomo — Portfolio</title>
+  <title>Jeremy Utomo — Curriculum Vitae</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
-    /* ── Reset & base ─────────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --primary:      #1a365d;
-      --secondary:    #2b6cb0;
-      --accent:       #63b3ed;
-      --surface:      #ffffff;
-      --surface-low:  #f7fafc;
-      --surface-mid:  #edf2f7;
-      --text:         #1a202c;
-      --text-muted:   #4a5568;
-      --text-light:   #718096;
-      --border:       #e2e8f0;
-      --radius:       10px;
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    html { font-size: 10pt; }
+    :root {
+      --ink: #181715;
+      --ink-secondary: #3f3c37;
+      --ink-muted: #66615a;
+      --accent: #b84a27;
+      --rule: #ddd6ca;
+      --surface: #ffffff;
+      --screen-bg: #f3f0ea;
+    }
+
+    html {
+      font-size: 9.2pt;
+    }
 
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--surface);
-      color: var(--text);
-      line-height: 1.5;
+      font-family: 'IBM Plex Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--screen-bg);
+      line-height: 1.35;
+      -webkit-font-smoothing: antialiased;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
 
-    /* ── Page wrapper ─────────────────────────────────────────── */
     .page {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 28px 40px;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 18px auto;
+      padding: 12mm 14mm;
+      background: var(--surface);
+      box-shadow: 0 8px 30px rgba(24, 23, 21, 0.08);
     }
 
-    /* ── Print overrides ──────────────────────────────────────── */
-    @media print {
-      @page { size: A4; margin: 0; }
-
-      html { font-size: 7.4pt; }
-
-      body {
-        background: #fff;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        color-adjust: exact;
-      }
-
-      .page { padding: 7mm 13mm; max-width: 100%; }
-
-      .no-break { page-break-inside: avoid; break-inside: avoid; }
-
-      .page-break { page-break-before: always; break-before: page; }
-
-      .print-hide { display: none !important; }
-
-      /* Tighten vertical rhythm so everything fits on one page */
-      .hero { padding-bottom: 10px; margin-bottom: 10px; gap: 20px; }
-      .hero-avatar, .hero-monogram { width: 78px; height: 78px; }
-      .hero-summary { line-height: 1.4; }
-      .contact-bar { margin-bottom: 8px; padding-bottom: 7px; }
-      .section { margin-bottom: 8px; }
-      .section-heading { margin-bottom: 6px; }
-      .about p { margin-bottom: 3px; line-height: 1.4; }
-      .skills-grid { gap: 8px; }
-      .skill-card { padding: 8px 12px; }
-      .skill-row { margin-bottom: 5px; }
-      .projects-grid { gap: 6px; }
-      .project-card { padding: 8px 12px; gap: 3px; }
-      .project-card p { line-height: 1.4; }
-      .edu-item { margin-bottom: 5px; padding: 7px 13px; }
-      .edu-item p { line-height: 1.4; }
-      footer { padding-top: 8px !important; margin-top: 4px !important; }
-
-      /* Force background colours/gradients to print */
-      .bar-fill,
-      .project-featured,
-      .skill-card,
-      .tag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    }
-
-    /* ── Print button (screen only) ───────────────────────────── */
     .print-btn {
-      display: block;
       position: fixed;
-      bottom: 28px;
-      right: 28px;
-      background: var(--primary);
-      color: #fff;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: #ffffff;
       border: none;
-      border-radius: 50px;
-      padding: 12px 24px;
-      font-size: 0.85rem;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 9pt;
       font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(26,54,93,0.35);
       letter-spacing: 0.04em;
-      transition: background 0.2s;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(24, 23, 21, 0.25);
+      transition: background 0.15s ease;
       z-index: 100;
     }
-    .print-btn:hover { background: var(--secondary); }
-    @media print { .print-btn { display: none !important; } }
 
-    /* ── Typography ───────────────────────────────────────────── */
-    h1 { font-size: 2rem;   font-weight: 700; color: var(--primary); line-height: 1.2; }
-    h2 { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
-    h3 { font-size: 1.05rem; font-weight: 600; color: var(--primary); }
-
-    .label {
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--secondary);
+    .print-btn:hover {
+      background: var(--accent);
     }
 
-    /* ── Header / hero ────────────────────────────────────────── */
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 28px;
-      align-items: center;
-      padding-bottom: 18px;
-      border-bottom: 2px solid var(--primary);
-      margin-bottom: 18px;
+    /* Header */
+    .cv-header {
+      padding-bottom: 7px;
+      border-bottom: 1.5pt solid var(--ink);
+      margin-bottom: 9px;
     }
 
-    .hero-name { font-size: 1.9rem; font-weight: 800; color: var(--primary); }
-    .hero-title { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--secondary); margin-bottom: 4px; }
-    .hero-tagline { font-size: 0.95rem; color: var(--text); font-weight: 500; margin: 4px 0 8px; line-height: 1.3; }
-    .hero-summary { font-size: 0.82rem; color: var(--text-muted); max-width: 540px; line-height: 1.5; }
-
-    .hero-avatar {
-      width: 90px;
-      height: 90px;
-      border-radius: 50%;
-      border: 3px solid var(--primary);
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-
-    /* Fallback monogram when image is absent */
-    .hero-monogram {
-      width: 90px;
-      height: 90px;
-      border-radius: 50%;
-      border: 3px solid var(--primary);
-      background: var(--surface-mid);
+    .header-top {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--primary);
-      flex-shrink: 0;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 4px;
     }
 
-    /* ── Contact bar ──────────────────────────────────────────── */
-    .contact-bar {
+    .cv-name {
+      font-size: 18.5pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .cv-role {
+      font-size: 9.8pt;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+    }
+
+    .contact-line {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px 18px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      align-items: center;
+      gap: 4px 9px;
+      font-size: 8.5pt;
+      color: var(--ink-secondary);
     }
 
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
+    .contact-line a {
+      color: var(--ink-secondary);
       text-decoration: none;
     }
 
-    .contact-item .icon {
-      width: 16px;
-      height: 16px;
-      fill: var(--secondary);
-      flex-shrink: 0;
-    }
-
-    a.contact-item { color: var(--secondary); }
-    a.contact-item:hover { text-decoration: underline; }
-
-    /* ── Section ──────────────────────────────────────────────── */
-    .section { margin-bottom: 16px; }
-
-    .section-heading {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .section-heading h2 {
-      font-size: 1.0rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    .section-heading::after {
-      content: '';
-      flex: 1;
-      height: 2px;
-      background: var(--secondary);
-      opacity: 0.25;
-      border-radius: 2px;
-    }
-
-    /* ── About ────────────────────────────────────────────────── */
-    .about p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; line-height: 1.5; }
-    .about p:first-child { color: var(--text); font-size: 0.82rem; }
-
-    /* ── Skills ───────────────────────────────────────────────── */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .skill-card {
-      background: var(--surface-low);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px 14px;
-    }
-
-    .skill-card-title {
-      font-size: 0.6rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--secondary);
-      margin-bottom: 8px;
-    }
-
-    /* Skill bars */
-    .skill-row { margin-bottom: 6px; }
-    .skill-name { font-size: 0.75rem; color: var(--text); margin-bottom: 3px; display: flex; justify-content: space-between; }
-    .skill-name .pct { font-size: 0.65rem; color: var(--text-light); }
-
-    .bar-track {
-      height: 5px;
-      background: var(--surface-mid);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 4px;
-      background: linear-gradient(90deg, var(--primary), var(--secondary));
-    }
-
-    /* Tag chips */
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag {
-      font-size: 0.7rem;
-      font-weight: 500;
-      background: rgba(43,108,176,0.1);
-      color: var(--secondary);
-      border-radius: 50px;
-      padding: 3px 10px;
-    }
-
-    /* ── Projects ─────────────────────────────────────────────── */
-    .project-featured {
-      background: var(--primary);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      margin-bottom: 10px;
-      color: #fff;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-
-    .project-featured .feat-label {
-      font-size: 0.6rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
+    .contact-line a:hover {
       color: var(--accent);
-      margin-bottom: 3px;
+      text-decoration: underline;
     }
 
-    .project-featured h3 { color: #fff; font-size: 0.9rem; margin-bottom: 2px; }
-    .project-featured .role { font-size: 0.7rem; color: var(--accent); margin-bottom: 5px; font-weight: 500; }
-    .project-featured p { font-size: 0.78rem; color: rgba(255,255,255,0.82); line-height: 1.5; margin-bottom: 8px; }
-    .project-featured .tag { background: rgba(99,179,237,0.18); color: var(--accent); }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+    .sep {
+      color: #b7afa3;
+      user-select: none;
     }
 
-    .project-card {
-      background: var(--surface-low);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+    /* Sections */
+    .section {
+      margin-bottom: 8.5px;
     }
 
-    .project-card h3 { font-size: 0.8rem; }
-    .project-card .role { font-size: 0.67rem; color: var(--secondary); font-weight: 500; }
-    .project-card p { font-size: 0.73rem; color: var(--text-muted); line-height: 1.45; flex: 1; }
-    .project-card .tags { margin-top: 4px; }
-
-    /* ── Education ──────────────────────────────────── */
-    .edu-item {
-      background: var(--surface-low);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      border-left: 3px solid var(--secondary);
-      padding: 10px 14px;
-      margin-bottom: 8px;
+    .section:last-child {
+      margin-bottom: 0;
     }
-    .edu-head {
+
+    .section-title {
+      font-size: 8.2pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--accent);
+      padding-bottom: 2.5px;
+      border-bottom: 0.75pt solid var(--rule);
+      margin-bottom: 5.5px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .profile-text {
+      font-size: 9pt;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    /* Entries */
+    .entry {
+      margin-bottom: 6px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
     }
-    .edu-item h3 { font-size: 0.82rem; }
-    .edu-item .edu-period { font-size: 0.67rem; color: var(--text-light); font-weight: 600; white-space: nowrap; }
-    .edu-item .edu-inst { font-size: 0.7rem; color: var(--secondary); font-weight: 500; margin: 1px 0 4px; }
-    .edu-item p { font-size: 0.73rem; color: var(--text-muted); line-height: 1.45; }
+
+    .entry-title {
+      font-size: 9.4pt;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .entry-org {
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .entry-period {
+      font-size: 8.3pt;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .entry-meta {
+      font-size: 8.2pt;
+      color: var(--ink-muted);
+      margin-top: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .bullets {
+      list-style: none;
+      margin-top: 2px;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 11px;
+      font-size: 8.85pt;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+      margin-bottom: 1.5px;
+    }
+
+    .bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullets li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Skills table */
+    .skills-list {
+      display: grid;
+      grid-template-columns: 162px 1fr;
+      row-gap: 2.5px;
+      column-gap: 10px;
+      font-size: 8.8pt;
+      line-height: 1.34;
+    }
+
+    .skills-label {
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .skills-value {
+      color: var(--ink-secondary);
+    }
+
+    /* Education */
+    .edu-entry {
+      margin-bottom: 4.5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .edu-entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-desc {
+      font-size: 8.65pt;
+      color: var(--ink-secondary);
+      margin-top: 1px;
+      line-height: 1.34;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm 14mm;
+      }
+
+      html {
+        font-size: 9.2pt;
+      }
+
+      body {
+        background: #ffffff;
+      }
+
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      .print-btn {
+        display: none !important;
+      }
+    }
   </style>
 </head>
-
 <body>
-  <button class="print-btn print-hide" onclick="window.print()">Save as PDF</button>
+  <button class="print-btn" onclick="window.print()">Save as PDF</button>
 
-  <div class="page">
-
-    <!-- ── HERO ─────────────────────────────────────────────── -->
-    <section class="hero no-break">
-      <div>
-        <p class="hero-title">Junior Software Engineer</p>
-        <h1 class="hero-name">Jeremy Utomo</h1>
-        <p class="hero-tagline">Engineering reliable software across the full stack.</p>
-        <p class="hero-summary">
-          From programming autonomous robots to building full-stack apps and automating
-          CI/CD pipelines. A curious and team-oriented problem solver, eager to build and
-          ship quality software.
-        </p>
+  <main class="page">
+    <header class="cv-header">
+      <div class="header-top">
+        <h1 class="cv-name">Jeremy Utomo</h1>
+        <span class="cv-role">R&amp;D Software Engineer</span>
       </div>
-      <img
-        class="hero-avatar"
-        src="frontend/src/assets/CV-foto.jpg"
-        alt="Jeremy Utomo"
-        onerror="this.style.display='none'; document.getElementById('monogram').style.display='flex';"
-      />
-      <div id="monogram" class="hero-monogram" style="display:none;">JU</div>
-    </section>
-
-    <!-- ── CONTACT BAR ───────────────────────────────────────── -->
-    <div class="contact-bar no-break">
-      <a class="contact-item" href="mailto:hujeremy@icloud.com">
-        <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
-        </svg>
-        hujeremy@icloud.com
-      </a>
-      <a class="contact-item" href="https://www.linkedin.com/in/jeremy-utomo-234506252/" target="_blank" rel="noopener noreferrer">
-        <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M19 0h-14C2.239 0 0 2.239 0 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5V5c0-2.761-2.238-5-5-5zM8 19H5V8h3v11zM6.5 6.732c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zM20 19h-3v-5.604c0-3.368-4-3.113-4 0V19h-3V8h3v1.765c1.396-2.586 7-2.777 7 2.476V19z"/>
-        </svg>
-        linkedin.com/in/jeremy-utomo-234506252
-      </a>
-      <a class="contact-item" href="https://github.com/JeremyUtomo" target="_blank" rel="noopener noreferrer">
-        <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-        </svg>
-        github.com/JeremyUtomo
-      </a>
-      <span class="contact-item">
-        <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
-        </svg>
-        Netherlands
-      </span>
-    </div>
-
-    <!-- ── ABOUT ─────────────────────────────────────────────── -->
-    <section class="section about no-break">
-      <div class="section-heading"><h2>About</h2></div>
-      <p>
-        I am a Software Engineering graduate with a strong foundation in full-stack
-        development across web, mobile, and systems programming. My engineering journey is
-        driven by fundamental curiosity: whether I am building a web platform for trauma therapy or
-        programming an autonomous humanoid robot using C# and Python, I love breaking down complex
-        problems and building reliable solutions.
-      </p>
-      <p>
-        I enjoy working across the entire software lifecycle, from designing clean backends and
-        intuitive frontends to automating builds and deployments with CI/CD. Comfortable with a
-        range of languages and tools, I am passionate about writing maintainable code and continuous
-        learning. I thrive in collaborative, Agile teams where knowledge sharing is key — an
-        assertive communicator who is not afraid to make mistakes, as long as they lead to better,
-        more robust results.
-      </p>
-    </section>
-
-    <!-- ── TECHNICAL PROFICIENCY ─────────────────────────────── -->
-    <section class="section no-break">
-      <div class="section-heading"><h2>Technical Proficiency</h2></div>
-      <div class="skills-grid">
-
-        <!-- Languages -->
-        <div class="skill-card">
-          <div class="skill-card-title">Languages</div>
-          <div class="skill-row">
-            <div class="skill-name"><span>Java</span><span class="pct">90%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-name"><span>Python</span><span class="pct">85%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-name"><span>C#</span><span class="pct">75%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
-          </div>
-        </div>
-
-        <!-- Cloud & DevOps -->
-        <div class="skill-card">
-          <div class="skill-card-title">Cloud &amp; DevOps</div>
-          <div class="tags">
-            <span class="tag">AWS (S3)</span>
-            <span class="tag">Kubernetes (K8s)</span>
-            <span class="tag">CI/CD (YAML)</span>
-            <span class="tag">ROS2</span>
-            <span class="tag">Git / Agile</span>
-          </div>
-        </div>
-
-        <!-- Web, Mobile & Databases -->
-        <div class="skill-card">
-          <div class="skill-card-title">Web, Mobile &amp; Databases</div>
-          <div class="skill-row">
-            <div class="skill-name"><span>Spring Boot</span><span class="pct">85%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-name"><span>Angular</span><span class="pct">80%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-name"><span>Flutter</span><span class="pct">75%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-name"><span>PostgreSQL</span><span class="pct">80%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
-          </div>
-        </div>
-
+      <div class="contact-line">
+        <span>Netherlands</span>
+        <span class="sep">|</span>
+        <a href="mailto:hujeremy@icloud.com">hujeremy@icloud.com</a>
+        <span class="sep">|</span>
+        <a href="https://www.linkedin.com/in/jeremy-utomo-234506252/">linkedin.com/in/jeremy-utomo-234506252</a>
+        <span class="sep">|</span>
+        <a href="https://github.com/JeremyUtomo">github.com/JeremyUtomo</a>
       </div>
-    </section>
+    </header>
 
-    <!-- ── PROJECTS & EXPERIENCE ─────────────────────────────── -->
     <section class="section">
-      <div class="section-heading"><h2>Projects &amp; Experience</h2></div>
+      <h2 class="section-title">Profile</h2>
+      <p class="profile-text">
+        Software Engineer working full-time in R&amp;D at Observator Instruments on cross-platform Windows and Linux
+        installation workflows and platform monitoring. Experienced across full-stack web development (Java Spring Boot,
+        Angular, PostgreSQL), cloud and CI/CD automation, and robotics systems (ROS2, Python, C#/.NET). Starting the
+        Pre-Master and MSc in Software Engineering at the University of Amsterdam in February 2027.
+      </p>
+    </section>
 
-      <!-- Regular grid -->
-      <div class="projects-grid">
+    <section class="section">
+      <h2 class="section-title">Work Experience</h2>
 
-        <div class="project-card no-break">
-          <h3>Cloud Integration &amp; Multi-Repo CI/CD Architecture</h3>
-          <p class="role">Cloud &amp; DevOps Engineer</p>
-          <p>
-            Integrated AWS S3 buckets into an existing full-stack application for scalable storage.
-            Conducted hands-on research on Kubernetes (K8s) container orchestration and successfully
-            implemented CI/CD pipelines to integrate external repositories within a complex multi-repo
-            architecture.
-          </p>
-          <div class="tags">
-            <span class="tag">AWS S3</span>
-            <span class="tag">Kubernetes</span>
-            <span class="tag">Spring Boot</span>
-            <span class="tag">Angular</span>
-            <span class="tag">CI/CD</span>
+      <article class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            R&amp;D Software Engineer <span class="entry-org">— Observator Instruments (Full-time)</span>
           </div>
+          <span class="entry-period">Sep 2026 – Present</span>
         </div>
+        <ul class="bullets">
+          <li>Develop and maintain cross-platform installation and packaging workflows for Windows (Inno Setup) and Linux environments.</li>
+          <li>Build a monitoring project for the main software platform to improve operational diagnostics and visibility.</li>
+        </ul>
+      </article>
 
-        <div class="project-card no-break">
-          <h3>Graduation Internship: Humanoid Robot Control App</h3>
-          <p class="role">Mobile &amp; Systems Developer · Hollander Techniek</p>
-          <p>
-            Developed a mobile application to control and interface with the Unitree G1 humanoid
-            robot. Handled complex system communications and real-time data processing using
-            .NET Blazor and Python within a ROS2 environment, backed by a DevOps CI/CD pipeline
-            for automated builds and reliable delivery.
-          </p>
-          <div class="tags">
-            <span class="tag">.NET Blazor</span>
-            <span class="tag">Python</span>
-            <span class="tag">ROS2</span>
-            <span class="tag">DevOps</span>
-            <span class="tag">CI/CD</span>
+      <article class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            Mobile &amp; Systems Developer <span class="entry-org">— Hollander Techniek (Graduation Internship)</span>
           </div>
+          <span class="entry-period">Feb 2026 – Jun 2026</span>
         </div>
+        <div class="entry-meta">.NET Blazor · C# · Python · ROS2 · CI/CD</div>
+        <ul class="bullets">
+          <li>Built a mobile control application in .NET Blazor to interface with and operate the Unitree G1 humanoid robot in real time.</li>
+          <li>Implemented system-level communication and telemetry processing between the mobile client and Python ROS2 nodes.</li>
+          <li>Set up a DevOps CI/CD pipeline to automate builds and streamline delivery across development iterations.</li>
+        </ul>
+      </article>
 
-        <div class="project-card no-break">
-          <h3>Internship: MedTech App with CI/CD &amp; Automated Testing</h3>
-          <p class="role">Frontend &amp; DevOps Developer · Sensible Health</p>
-          <p>
-            Frontend development for connecting to a Continuous Glucose Monitor via Bluetooth (BLE).
-            Built a custom native Flutter plugin and set up a robust CI/CD pipeline for automated
-            unit testing to ensure high-quality, reliable code.
-          </p>
-          <div class="tags">
-            <span class="tag">Flutter</span>
-            <span class="tag">Swift</span>
-            <span class="tag">Kotlin</span>
-            <span class="tag">CI/CD</span>
+      <article class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            Frontend &amp; DevOps Developer <span class="entry-org">— Sensible Health (Internship)</span>
           </div>
+          <span class="entry-period">2024 – 2025</span>
         </div>
+        <div class="entry-meta">Flutter · Swift · Kotlin · Bluetooth Low Energy (BLE) · CI/CD</div>
+        <ul class="bullets">
+          <li>Built a native Flutter plugin (Swift/Kotlin) connecting a MedTech app to a Continuous Glucose Monitor via BLE.</li>
+          <li>Configured an automated CI/CD pipeline for unit testing to verify code quality on every merge.</li>
+        </ul>
+      </article>
+    </section>
 
-        <div class="project-card no-break">
-          <h3>Robotics Minor: Autonomous Object Manipulation</h3>
-          <p class="role">Robotics Software Engineer</p>
-          <p>
-            Programmed a Unitree G1 humanoid robot to operate autonomously. Engineered the logic
-            for the robot to independently detect, pick up, transport, and place objects (bottles),
-            demonstrating strong problem-solving skills in complex environments.
-          </p>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">ROS2</span>
+    <section class="section">
+      <h2 class="section-title">Selected Projects</h2>
+
+      <article class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            Cloud Storage Integration &amp; Multi-Repo CI/CD Architecture
           </div>
+          <span class="entry-period">2025 – 2026</span>
         </div>
+        <div class="entry-meta">AWS S3 · Kubernetes (K8s) · Spring Boot · Angular · YAML CI/CD</div>
+        <ul class="bullets">
+          <li>Integrated AWS S3 object storage into an existing Spring Boot and Angular application for scalable file storage.</li>
+          <li>Implemented YAML CI/CD pipelines linking external repositories in a multi-repo setup and researched Kubernetes orchestration.</li>
+        </ul>
+      </article>
 
-        <div class="project-card no-break">
-          <h3>Full-Stack Trauma Therapy Platform (SPINE NGO)</h3>
-          <p class="role">Full Stack Developer</p>
-          <p>
-            Built a full-stack web application to digitize a paper-based trauma therapy method.
-            Engineered a secure backend login system, automated email services, and comprehensive
-            code testing (Agile/Scrum), enabling therapists to guide multiple clients efficiently
-            and remotely.
-          </p>
-          <div class="tags">
-            <span class="tag">Java Spring Boot</span>
-            <span class="tag">Angular</span>
-            <span class="tag">PostgreSQL</span>
+      <article class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            Digital Trauma Therapy Platform — SPINE NGO
           </div>
+          <span class="entry-period">2024</span>
         </div>
+        <div class="entry-meta">Java · Spring Boot · Angular · TypeScript · PostgreSQL · Agile/Scrum</div>
+        <ul class="bullets">
+          <li>Digitized a paper-based trauma therapy method into a full-stack web app enabling therapists to guide clients remotely.</li>
+          <li>Implemented backend authentication, automated email services, and automated test coverage within an Agile/Scrum team.</li>
+        </ul>
+      </article>
 
+      <article class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            Autonomous Object Manipulation — Unitree G1 Humanoid Robot
+          </div>
+          <span class="entry-period">2025</span>
+        </div>
+        <div class="entry-meta">Python · ROS2 · Autonomous Systems (Windesheim Robotics Minor)</div>
+        <ul class="bullets">
+          <li>Programmed a Unitree G1 humanoid robot in Python and ROS2 to autonomously detect, grasp, transport, and place bottles.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Technical Skills &amp; Languages</h2>
+      <div class="skills-list">
+        <div class="skills-label">Languages</div>
+        <div class="skills-value">Java, Python, C#, TypeScript, SQL, Swift, Kotlin</div>
+
+        <div class="skills-label">Backend &amp; Web</div>
+        <div class="skills-value">Spring Boot, Angular, .NET Blazor, PostgreSQL, REST APIs, Automated Testing</div>
+
+        <div class="skills-label">Cloud, DevOps &amp; Packaging</div>
+        <div class="skills-value">AWS (S3, CloudFront), Kubernetes (K8s), CI/CD (YAML), Inno Setup, Linux Packaging, Git</div>
+
+        <div class="skills-label">Mobile &amp; Robotics</div>
+        <div class="skills-value">Flutter, Bluetooth Low Energy (BLE), ROS2, Unitree G1 Humanoid</div>
+
+        <div class="skills-label">Spoken Languages</div>
+        <div class="skills-value">Dutch (Native), English (Fluent)</div>
       </div>
     </section>
-    <!-- ── EDUCATION ────────────────────────────────── -->
-    <section class="section no-break">
-      <div class="section-heading"><h2>Education</h2></div>
 
-      <div class="edu-item">
-        <div class="edu-head">
-          <h3>HBO Bachelor of Software Engineering</h3>
-          <span class="edu-period">2022 &ndash; 2026</span>
-        </div>
-        <p class="edu-inst">Hogeschool Leiden</p>
-        <p>
-          Four-year applied sciences bachelor covering full-stack development, software
-          architecture, testing, and Agile team-based engineering.
-        </p>
-      </div>
+    <section class="section">
+      <h2 class="section-title">Education</h2>
 
-      <div class="edu-item">
-        <div class="edu-head">
-          <h3>Minor in Robotics</h3>
-          <span class="edu-period">2025</span>
+      <article class="edu-entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            Pre-Master &amp; MSc Software Engineering <span class="entry-org">— University of Amsterdam (UvA)</span>
+          </div>
+          <span class="entry-period">Feb 2027 – Jul 2028</span>
         </div>
-        <p class="edu-inst">Windesheim</p>
-        <p>
-          Specialization semester focused on autonomous robotics, ROS2, and real-time control
-          of humanoid robots.
+        <p class="edu-desc">
+          Incoming: Pre-Master in Software Engineering (Feb – Jul 2027), followed by MSc Software Engineering (Sep 2027 – Jul 2028).
         </p>
-      </div>
+      </article>
+
+      <article class="edu-entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            HBO Bachelor of Software Engineering <span class="entry-org">— Hogeschool Leiden</span>
+          </div>
+          <span class="entry-period">2022 – 2026</span>
+        </div>
+        <p class="edu-desc">
+          Applied sciences bachelor covering full-stack development, software architecture, automated testing, and Agile engineering.
+        </p>
+      </article>
+
+      <article class="edu-entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            Minor in Robotics <span class="entry-org">— Windesheim University of Applied Sciences</span>
+          </div>
+          <span class="entry-period">2025</span>
+        </div>
+        <p class="edu-desc">
+          Specialization semester focused on autonomous robotics, ROS2 middleware, and real-time humanoid robot control.
+        </p>
+      </article>
     </section>
-    <!-- ── FOOTER ─────────────────────────────────────────────── -->
-    <footer style="border-top: 1px solid var(--border); padding-top: 16px; margin-top: 8px; display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; color:var(--text-light);">
-      <span>© 2026 Jeremy Utomo &mdash; Engineered for Reliability.</span>
-      <span>Junior Software Engineer</span>
-    </footer>
-
-  </div><!-- /.page -->
+  </main>
 </body>
 </html>
